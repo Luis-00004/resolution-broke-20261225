@@ -15,10 +15,26 @@ LINE = (
 )
 
 
+MAX_CHARS = 160
+
+
+def validate(line: str) -> None:
+    """Guard the kit constraints before anything is written.
+
+    The joke only lands if the confession itself breaks the
+    resolution, so the text must stay a single non-empty line
+    within the character cap; anything else is a build error,
+    not something to silently truncate.
+    """
+    assert 1 <= len(line) <= MAX_CHARS, (
+        f"line must be 1-{MAX_CHARS} chars, got {len(line)}"
+    )
+    assert line.strip(), "line must not be only whitespace"
+    assert "\n" not in line, "line must be a single line"
+
+
 def main() -> int:
-    assert 1 <= len(LINE) <= 160, f"line must be 1-160 chars, got {len(LINE)}"
-    assert LINE.strip(), "line must not be only whitespace"
-    assert "\n" not in LINE, "line must be a single line"
+    validate(LINE)
 
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
